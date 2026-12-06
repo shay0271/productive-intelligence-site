@@ -46,7 +46,22 @@
         }
     </style>
 </head>
+<script>
 
+    const params = new URLSearchParams(window.location.search);
+
+    const code = params.get("code");
+    const state = params.get("state");
+
+    if (code && state) {
+
+        document.body.innerHTML =
+            "<h2>TikTok authorization received...</h2>";
+
+    }
+
+</script>
+    
 <body>
 
 <div class="container">
