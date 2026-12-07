@@ -48,15 +48,38 @@
 </head>
 <script>
 
-    const params = new URLSearchParams(window.location.search);
+const params = new URLSearchParams(window.location.search);
 
-    const code = params.get("code");
-    const state = params.get("state");
+const code = params.get("code");
+const state = params.get("state");
 
-    if (code && state) {
+if (code && state) {
+
+    document.body.innerHTML =
+        "<h2>Connecting TikTok account...</h2>";
+
+    fetch(
+        "https://func-tiktok-auth-h4hebkdcbnbdc6en.eastus2-01.azurewebsites.net/api/TikTokAuthCallback" +
+        "?code=" + encodeURIComponent(code) +
+        "&state=" + encodeURIComponent(state)
+    )
+    .then(response => response.text())
+    .then(result => {
 
         document.body.innerHTML =
-            "<h2>TikTok authorization received...</h2>";
+            "<h2>TikTok callback received</h2><pre>" +
+            result +
+            "</pre>";
+
+    })
+    .catch(error => {
+
+        document.body.innerHTML =
+            "<h2>Callback Error</h2><pre>" +
+            error +
+            "</pre>";
+
+    });
 
     }
 
