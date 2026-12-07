@@ -55,8 +55,7 @@ const state = params.get("state");
 
 if (code && state) {
 
-    document.body.innerHTML =
-        "<h2>Connecting TikTok account...</h2>";
+    console.log("BEFORE FETCH");
 
     fetch(
     "https://func-tiktok-auth-h4hebkdcbnbdc6en.eastus2-01.azurewebsites.net/api/TikTokAuthCallback" +
